@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1F2A44">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="KhaanaDost">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<title>KhaanaDost</title>
+<style>
+:root{--ink:#1F2A44;--ink2:#2E3B5C;--coral:#FF5C39;--coral2:#E6471F;--mint:#17A589;--bg:#F6F4F0;--card:#fff;--text:#1F2A44;--muted:#7A8194;--line:#ECE8E1;--veg:#15803d;--nonveg:#b91c1c}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:#d9d5cf;overscroll-behavior:none}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);min-height:100vh}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit;text-align:inherit}
+input,textarea{font:inherit}
+#app{max-width:440px;margin:0 auto;background:var(--bg);min-height:100vh;position:relative;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.hidden{display:none!important}
+
+/* ---------- LOGIN ---------- */
+.login{min-height:100vh;background:linear-gradient(170deg,var(--ink) 0%,var(--ink2) 60%,#3d4f7a 100%);color:#fff;display:flex;flex-direction:column;padding:28px 24px 32px}
+.login .logo{font-size:30px;font-weight:900;letter-spacing:-.5px;margin-top:28px}
+.login .logo span{color:var(--coral)}
+.login .tag{opacity:.75;margin-top:6px;font-size:15px}
+.login .hero{font-size:84px;text-align:center;margin:40px 0 20px}
+.login h2{font-size:22px;margin-bottom:6px}
+.login .sub{opacity:.7;font-size:14px;margin-bottom:22px}
+.phonebox{display:flex;align-items:center;background:#fff;border-radius:14px;overflow:hidden;height:56px}
+.phonebox .cc{padding:0 14px;color:var(--text);font-weight:700;border-right:1px solid var(--line);height:100%;display:flex;align-items:center}
+.phonebox input{flex:1;border:none;outline:none;padding:0 14px;font-size:17px;color:var(--text);height:100%;background:transparent;letter-spacing:1px}
+.field{width:100%;background:#fff;border:none;outline:none;border-radius:14px;height:52px;padding:0 16px;font-size:16px;color:var(--text);margin-top:12px}
+.btn{width:100%;height:54px;border-radius:14px;background:var(--coral);color:#fff;font-weight:800;font-size:16px;margin-top:18px;box-shadow:0 8px 20px rgba(255,92,57,.35)}
+.btn:disabled{opacity:.6}
+.btn.ghost{background:transparent;box-shadow:none;border:1.5px solid rgba(255,255,255,.4);color:#fff}
+.otp-row{display:flex;gap:8px;justify-content:space-between;margin-top:6px}
+.otp-row input{width:100%;max-width:52px;height:60px;border-radius:12px;border:none;outline:none;text-align:center;font-size:24px;font-weight:800;color:var(--text);background:#fff}
+.otp-row input:focus{box-shadow:0 0 0 3px var(--coral)}
+.devhint{margin-top:14px;background:rgba(255,255,255,.12);border-radius:12px;padding:10px 14px;font-size:13px}
+.devhint b{font-size:16px;letter-spacing:3px;color:#FFD166}
+.link{color:#FFD166;font-weight:700;font-size:14px;margin-top:16px;text-align:center;width:100%}
+.err{color:#FFB4A8;font-size:14px;margin-top:12px;min-height:18px}
+.terms{opacity:.6;font-size:12px;margin-top:auto;text-align:center;padding-top:24px}
+
+/* ---------- TOP ---------- */
+.top{background:var(--ink);color:#fff;padding:16px 18px 20px;border-radius:0 0 26px 26px;position:sticky;top:0;z-index:10}
+.toprow{display:flex;justify-content:space-between;align-items:center}
+.brand{font-size:21px;font-weight:900;letter-spacing:-.3px}
+.brand span{color:var(--coral)}
+.hello{font-size:13px;opacity:.75}
+.hello b{font-size:16px;opacity:1;display:block}
+.pillbtn{background:rgba(255,255,255,.12);padding:8px 12px;border-radius:999px;font-size:13px;font-weight:700}
+.search{margin-top:14px;background:#fff;color:var(--text);border-radius:14px;display:flex;align-items:center;gap:10px;padding:0 14px;height:48px}
+.search input{border:none;outline:none;flex:1;font-size:15px;background:transparent;color:var(--text)}
+.wrap{padding:16px 16px 0}
+.h{font-size:18px;font-weight:800;margin:20px 2px 12px;display:flex;justify-content:space-between;align-items:baseline}
+.h small{font-size:13px;color:var(--muted);font-weight:600}
+
+/* ---------- CATEGORY GRID ---------- */
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.cat{background:#fff;border-radius:16px;padding:12px 4px;text-align:center;font-size:12px;font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.cat .e{font-size:28px;display:block;margin-bottom:4px}
+.cat.on{outline:2px solid var(--coral)}
+
+/* ---------- OFFER STRIP ---------- */
+.offers{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
+.offers::-webkit-scrollbar{display:none}
+.offer{min-width:250px;border-radius:18px;padding:16px;color:#fff;position:relative;overflow:hidden}
+.offer h4{font-size:17px;font-weight:900}
+.offer p{font-size:13px;opacity:.9;margin-top:4px}
+.offer .code{display:inline-block;margin-top:10px;background:rgba(0,0,0,.25);padding:4px 10px;border-radius:8px;font-weight:800;font-size:12px;letter-spacing:1px}
+.offer .big{position:absolute;right:-6px;bottom:-10px;font-size:64px;opacity:.9}
+
+/* ---------- RESTAURANT ROW CARDS ---------- */
+.rcard{display:flex;gap:14px;background:#fff;border-radius:18px;padding:12px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.05);width:100%;align-items:center}
+.rthumb{width:92px;height:92px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:44px;flex-shrink:0;position:relative}
+.rthumb .flag{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);background:#fff;color:var(--coral2);font-size:10px;font-weight:800;padding:2px 6px;border-radius:6px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.rinfo2{flex:1;min-width:0}
+.rname{font-size:16px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rstars{display:inline-flex;align-items:center;gap:4px;background:var(--mint);color:#fff;font-size:12px;font-weight:800;padding:2px 6px;border-radius:6px;margin-top:6px}
+.rmeta{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.4}
+.rdeal{font-size:12px;color:var(--coral2);font-weight:700;margin-top:6px}
+
+/* ---------- RESTAURANT PAGE ---------- */
+.subtop{background:#fff;position:sticky;top:0;z-index:12;display:flex;gap:12px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}
+.iconbtn{width:38px;height:38px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:18px;flex-shrink:0}
+.subtop b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rhead{background:#fff;padding:18px 16px;border-bottom:8px solid var(--bg)}
+.rhead .banner{height:120px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:70px;margin-bottom:14px}
+.rhead h1{font-size:23px;font-weight:900}
+.rhead .cu{color:var(--muted);font-size:14px;margin-top:4px}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.stat{background:var(--bg);border-radius:12px;padding:10px;text-align:center;font-size:12px;color:var(--muted)}
+.stat b{display:block;font-size:15px;color:var(--text);margin-bottom:2px}
+.toggle{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:#fff;font-weight:700;font-size:14px;border-bottom:1px solid var(--line)}
+.sw{width:46px;height:26px;border-radius:999px;background:#cfcac2;position:relative;transition:.2s}
+.sw::after{content:"";position:absolute;width:22px;height:22px;background:#fff;border-radius:50%;top:2px;left:2px;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.sw.on{background:var(--veg)}.sw.on::after{left:22px}
+.menu{background:#fff;padding:0 16px}
+.mi{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.mi:last-child{border-bottom:none}
+.mi b{font-size:15px}
+.mi .p{color:var(--muted);font-size:14px;margin-top:4px}
+.dot{display:inline-block;width:12px;height:12px;border:2px solid;border-radius:2px;margin-right:6px;vertical-align:middle;position:relative}
+.dot::after{content:"";position:absolute;left:50%;top:50%;width:4px;height:4px;border-radius:50%;transform:translate(-50%,-50%)}
+.dot.veg{border-color:var(--veg)}.dot.veg::after{background:var(--veg)}
+.dot.nonveg{border-color:var(--nonveg)}.dot.nonveg::after{background:var(--nonveg)}
+.addb{border:1.5px solid var(--coral);color:var(--coral2);background:#fff;padding:8px 20px;border-radius:10px;font-weight:900;font-size:13px;min-width:86px;text-align:center}
+.step{display:flex;align-items:center;justify-content:space-between;background:var(--coral);color:#fff;border-radius:10px;min-width:86px;height:36px}
+.step button{width:32px;height:36px;font-size:18px;font-weight:800;color:#fff}
+.step span{font-weight:900;min-width:18px;text-align:center}
+
+/* ---------- CART / CHECKOUT ---------- */
+.sect{background:#fff;border-radius:18px;padding:16px;margin:12px 16px 0}
+.sect h3{font-size:15px;margin-bottom:10px;font-weight:800}
+.lrow{display:flex;justify-content:space-between;align-items:center;padding:8px 0;font-size:14px;gap:10px}
+.lrow .step{min-width:80px;height:30px}
+.lrow .step button{width:28px;height:30px}
+.bill{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);padding:5px 0}
+.bill.tot{color:var(--text);font-weight:900;font-size:16px;border-top:1px dashed var(--line);margin-top:8px;padding-top:12px}
+.bill.gr{color:var(--veg)}
+.pm{display:flex;align-items:center;gap:12px;padding:13px 14px;border:1.5px solid var(--line);border-radius:14px;margin-bottom:8px;width:100%;font-weight:700;font-size:14px}
+.pm.on{border-color:var(--coral);background:#fff4f1}
+.rb{width:20px;height:20px;border-radius:50%;border:2px solid #b5b0a8;position:relative}
+.pm.on .rb{border-color:var(--coral)}
+.pm.on .rb::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--coral)}
+.ta{resize:none;height:80px;padding-top:12px}
+.coup{width:100%;display:flex;justify-content:space-between;align-items:center;padding:14px;border:1.5px dashed var(--mint);border-radius:14px;color:#0b6e5c;font-weight:800;font-size:14px;background:#effaf6}
+.sticky-pay{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(440px,100%);padding:12px 16px calc(14px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -6px 20px rgba(0,0,0,.06);z-index:30}
+.pbtn{width:100%;height:56px;border-radius:14px;background:var(--coral);color:#fff;font-weight:900;font-size:16px;display:flex;justify-content:space-between;align-items:center;padding:0 18px}
+.pbtn:disabled{opacity:.6}
+
+/* ---------- CART BAR ---------- */
+.cartbar{position:fixed;bottom:calc(74px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(408px,calc(100% - 28px));background:var(--mint);color:#fff;border-radius:16px;padding:13px 16px;display:flex;justify-content:space-between;align-items:center;z-index:25;box-shadow:0 10px 24px rgba(23,165,137,.35);font-weight:800}
+.cartbar small{display:block;font-weight:500;font-size:12px;opacity:.9}
+
+/* ---------- BOTTOM NAV ---------- */
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(440px,100%);background:#fff;display:grid;grid-template-columns:repeat(4,1fr);padding:8px 6px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);z-index:40}
+.nav button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;color:var(--muted);font-weight:700;position:relative;padding:4px 0}
+.nav button .ic{font-size:21px;line-height:1}
+.nav button.on{color:var(--coral2)}
+.nav button.on .ic{transform:translateY(-1px)}
+.nbadge{position:absolute;top:-2px;left:calc(50% + 8px);background:var(--coral);color:#fff;font-size:10px;border-radius:999px;padding:1px 6px;font-weight:800}
+
+/* ---------- ORDERS / PROFILE / TRACK ---------- */
+.ord{background:#fff;border-radius:18px;padding:16px;margin:0 16px 12px;width:calc(100% - 32px);display:block}
+.ord .r{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ord .r b{font-size:15px}
+.badge{font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;background:#e8f7f3;color:#0b6e5c}
+.badge.live{background:#fff1d6;color:#8a5a00}
+.badge.done{background:#e8f7f3;color:#0b6e5c}
+.ordhr{height:1px;background:var(--line);margin:12px 0}
+.hero2{margin:14px 16px;border-radius:20px;background:linear-gradient(135deg,var(--ink),var(--ink2));color:#fff;padding:22px;text-align:center}
+.hero2 .big{font-size:52px}
+.hero2 h2{font-size:21px;margin-top:6px}
+.hero2 p{opacity:.8;font-size:14px;margin-top:4px}
+.tl{background:#fff;border-radius:18px;padding:18px;margin:0 16px 12px}
+.tlstep{display:flex;gap:14px;position:relative;padding-bottom:22px}
+.tlstep:last-child{padding-bottom:0}
+.tlstep::before{content:"";position:absolute;left:14px;top:30px;bottom:0;width:2px;background:var(--line)}
+.tlstep:last-child::before{display:none}
+.tlstep.done::before{background:var(--mint)}
+.tlc{width:30px;height:30px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-size:13px;color:var(--muted);flex-shrink:0;font-weight:800}
+.tlstep.done .tlc{background:var(--mint);color:#fff}
+.tlstep.now .tlc{background:var(--coral);color:#fff;box-shadow:0 0 0 6px rgba(255,92,57,.2)}
+.tlstep.todo{opacity:.5}
+.tlstep b{font-size:15px}
+.tlstep small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.profile{margin:14px 16px}
+.pcard{background:#fff;border-radius:18px;padding:18px;display:flex;gap:14px;align-items:center}
+.pav{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--coral),#ff9f5a);display:grid;place-items:center;font-size:26px;color:#fff;font-weight:900;flex-shrink:0}
+.pcard b{font-size:18px}
+.pcard small{color:var(--muted);font-size:13px;display:block;margin-top:3px}
+.menulist{background:#fff;border-radius:18px;margin-top:12px;overflow:hidden}
+.menulist button{width:100%;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:15px;border-bottom:1px solid var(--line)}
+.menulist button:last-child{border-bottom:none}
+.menulist button span:last-child{color:var(--muted);font-size:18px}
+.danger{color:var(--coral2)!important}
+.empty{text-align:center;padding:50px 24px;color:var(--muted)}
+.empty .e{font-size:64px;margin-bottom:10px}
+.empty b{color:var(--text);font-size:17px}
+.empty p{margin-top:6px;font-size:14px}
+.empty .btn{margin-top:18px;max-width:260px;margin-left:auto;margin-right:auto;display:block}
+.toast{position:fixed;top:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:12px;font-size:14px;font-weight:600;z-index:99;opacity:0;transition:.25s;pointer-events:none;max-width:90%;text-align:center}
+.toast.show{opacity:1}
+.skel{height:110px;border-radius:18px;background:linear-gradient(90deg,#ebe7e0,#f5f2ed,#ebe7e0);background-size:200% 100%;animation:sh 1.2s infinite;margin-bottom:12px}
+@keyframes sh{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.offline{background:#fff1d6;color:#8a5a00;text-align:center;padding:10px;font-size:13px;font-weight:700;margin:12px 16px 0;border-radius:12px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =============== CONFIG =============== */
+const API = "";                       // same server serves the app and the API
+const DEMO_DELIVERY = 25;
+const COUP = { DOST50: { min: 199, off: 50, label: "DOST50 applied: ₹50 off" } };
+const STEP_LABELS = [
+  ["Order confirmed", "The restaurant has received your order"],
+  ["Being prepared", "Your food is being cooked with care"],
+  ["Out for delivery", "Your delivery partner is on the way"],
+  ["Delivered", "Enjoy your meal!"]
+];
+const CATS = [
+  ["All","🍽️"],["Biryani","🍛"],["Pizza","🍕"],["South Indian","🥞"],
+  ["Burgers","🍔"],["Chinese","🥡"],["Desserts","🍰"],["Thali","🍱"]
+];
+const OFFERS = [
+  { t:"Free delivery on first order", s:"Valid on your first KhaanaDost order", c:"FIRSTFREE", bg:"linear-gradient(135deg,#FF5C39,#FF9F5A)", e:"🛵" },
+  { t:"₹50 off above ₹199", s:"Use this code at checkout", c:"DOST50", bg:"linear-gradient(135deg,#17A589,#0E7C66)", e:"🎟️" },
+  { t:"Desserts, 10% off", s:"Sweet Tooth offer for you", c:"SWEET10", bg:"linear-gradient(135deg,#7C5CFF,#4A3BB8)", e:"🍰" }
+];
+
+/* =============== STATE =============== */
+const S = {
+  online: navigator.onLine,
+  token: localStorage.getItem("kd_token") || null,
+  user: JSON.parse(localStorage.getItem("kd_user") || "null"),
+  tab: "home",                 // home | search | orders | profile
+  view: null,                  // null | rest | checkout | track
+  restId: null,
+  restaurants: [],
+  loadingRest: false,
+  cat: "All", q: "", veg: false,
+  cart: JSON.parse(localStorage.getItem("kd_cart") || "null"), // {rest, items:{id:qty}}
+  coupon: false,
+  pay: "UPI",
+  addr: localStorage.getItem("kd_addr") || "",
+  orders: [],
+  loadingOrders: false,
+  trackId: null,
+  auth: { step: "phone", phone: "", name: "", otp: "", devOtp: "", busy: false, err: "", resendIn: 0 },
+  placing: false
+};
+
+/* =============== HELPERS =============== */
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rupee = n => "₹" + Math.round(n);
+const rest = id => S.restaurants.find(r => r.id === id);
+const cartLines = () => {
+  if (!S.cart) return [];
+  const r = rest(S.cart.rest); if (!r) return [];
+  return Object.entries(S.cart.items).filter(([,q]) => q > 0)
+    .map(([id,q]) => { const m = r.items.find(x => x.id === id); return m ? { ...m, qty:q, restId:r.id } : null; })
+    .filter(Boolean);
+};
+const cartCount = () => cartLines().reduce((a,i)=>a+i.qty,0);
+const subTotal = () => cartLines().reduce((a,i)=>a+i.price*i.qty,0);
+function billing(){
+  const s = subTotal();
+  const d = s ? DEMO_DELIVERY : 0;
+  const t = Math.round(s * 0.05);
+  const disc = (S.coupon && s >= COUP.DOST50.min) ? COUP.DOST50.off : 0;
+  return { s, d, t, disc, total: Math.max(0, s + d + t - disc) };
+}
+function persist(){
+  localStorage.setItem("kd_cart", JSON.stringify(S.cart));
+  localStorage.setItem("kd_addr", S.addr);
+}
+function toast(msg){
+  const t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toast._t); toast._t = setTimeout(()=>t.classList.remove("show"), 2000);
+}
+function stepOf(o){ return o.status; }
+
+/* =============== API =============== */
+async function api(path, opts = {}){
+  const headers = { "Content-Type": "application/json" };
+  if (S.token) headers.Authorization = "Bearer " + S.token;
+  let r;
+  try {
+    r = await fetch(API + path, { ...opts, headers, body: opts.body ? JSON.stringify(opts.body) : undefined });
+  } catch (e) {
+    S.online = false; throw new Error("You are offline. Please check your internet connection.");
+  }
+  S.online = true;
+  let data = {};
+  try { data = await r.json(); } catch (e) {}
+  if (r.status === 401 && path !== "/api/auth/verify-otp") { logout(true); throw new Error("Session expired. Please login again."); }
+  if (!r.ok) throw new Error(data.error || "Something went wrong. Please try again.");
+  return data;
+}
+
+/* =============== AUTH =============== */
+function setSession(token, user){
+  S.token = token; S.user = user;
+  localStorage.setItem("kd_token", token);
+  localStorage.setItem("kd_user", JSON.stringify(user));
+}
+function logout(silent){
+  if (!silent && S.token) api("/api/auth/logout", { method:"POST" }).catch(()=>{});
+  S.token = null; S.user = null; S.orders = []; S.cart = null; S.view = null; S.tab = "home";
+  localStorage.removeItem("kd_token"); localStorage.removeItem("kd_user"); localStorage.removeItem("kd_cart");
+  S.auth = { step:"phone", phone:"", name:"", otp:"", devOtp:"", busy:false, err:"", resendIn:0 };
+  render();
+  if (silent) toast("Please login again");
+}
+let resendTimer = null;
+function startResend(sec){
+  S.auth.resendIn = sec; clearInterval(resendTimer);
+  resendTimer = setInterval(()=>{
+    S.auth.resendIn--;
+    if (S.auth.resendIn <= 0) { clearInterval(resendTimer); }
+    const el = $("resend"); if (el) el.textContent = S.auth.resendIn > 0 ? `Resend OTP in ${S.auth.resendIn}s` : "";
+    const b = $("resendBtn"); if (b) b.disabled = S.auth.resendIn > 0;
+  }, 1000);
+}
+async function sendOtp(){
+  const a = S.auth;
+  a.err = ""; a.busy = true; render();
+  try {
+    const d = await api("/api/auth/send-otp", { method:"POST", body:{ phone:a.phone } });
+    a.step = "otp"; a.otp = ""; a.devOtp = d.devOtp || "";
+    startResend(30);
+  } catch (e) { a.err = e.message; }
+  a.busy = false; render();
+  setTimeout(()=>{ const i = document.querySelector(".otp-row input"); if (i) i.focus(); }, 50);
+}
+async function verifyOtp(){
+  const a = S.auth;
+  a.err = ""; a.busy = true; render();
+  try {
+    const d = await api("/api/auth/verify-otp", { method:"POST", body:{ phone:a.phone, code:a.otp, name:a.name } });
+    setSession(d.token, d.user);
+    S.auth = { step:"phone", phone:"", name:"", otp:"", devOtp:"", busy:false, err:"", resendIn:0 };
+    clearInterval(resendTimer);
+    toast(d.isNew ? "Welcome to KhaanaDost!" : "Welcome back!");
+    S.tab = "home";
+    await loadRestaurants(); loadOrders();
+  } catch (e) {
+    a.err = e.message; a.busy = false;
+    if (/Please enter your name/.test(e.message)) a.nameRequired = true;
+    if (/expired|Too many/.test(e.message)) { a.step = "phone"; a.otp = ""; }
+  }
+  render();
+}
+
+/* =============== DATA =============== */
+async function loadRestaurants(){
+  S.loadingRest = true;
+  try {
+    const d = await api("/api/restaurants");
+    S.restaurants = d.restaurants;
+  } catch (e) { if (!S.restaurants.length) toast(e.message); }
+  S.loadingRest = false;
+  render();
+}
+async function loadOrders(){
+  if (!S.token) return;
+  S.loadingOrders = true;
+  try {
+    const d = await api("/api/orders");
+    S.orders = d.orders;
+  } catch (e) {}
+  S.loadingOrders = false;
+  render();
+}
+
+/* =============== ACTIONS =============== */
+function changeQty(itemId, restId, delta){
+  if (!S.cart || S.cart.rest !== restId){
+    if (delta < 0) return;
+    if (S.cart && cartCount() > 0 && !confirm("Your cart has items from another restaurant. Start a new cart?")) return;
+    S.cart = { rest: restId, items:{} };
+  }
+  const next = Math.max(0, (S.cart.items[itemId] || 0) + delta);
+  if (next === 0) delete S.cart.items[itemId]; else S.cart.items[itemId] = Math.min(20, next);
+  if (cartCount() === 0) S.cart = null;
+  persist();
+  if (delta > 0) toast("Added to your cart");
+  render();
+}
+function go(tab){ S.tab = tab; S.view = null; render(); window.scrollTo(0,0); if (tab==="orders") loadOrders(); }
+function openRest(id){ S.restId = id; S.view = "rest"; S.veg = false; render(); window.scrollTo(0,0); }
+function openCheckout(){
+  if (!S.token) return toast("Please login to continue");
+  if (cartCount() === 0) return toast("Your cart is empty");
+  S.view = "checkout"; render(); window.scrollTo(0,0);
+}
+function track(id){ S.trackId = id; S.view = "track"; render(); window.scrollTo(0,0); }
+function back(){ S.view = null; if (S.tab === "orders") loadOrders(); render(); window.scrollTo(0,0); }
+
+async function placeOrder(){
+  if (S.placing) return;
+  const addr = S.addr.trim();
+  if (addr.length < 8) return toast("Please enter a complete delivery address");
+  if (!S.online && !navigator.onLine) return toast("You are offline. Connect to the internet to place your order.");
+  S.placing = true; render();
+  try {
+    const items = cartLines().map(i => ({ id:i.id, qty:i.qty }));
+    const d = await api("/api/orders", { method:"POST", body:{
+      rest: S.cart.rest, items, address: addr, pay: S.pay, coupon: S.coupon ? "DOST50" : ""
+    }});
+    S.cart = null; S.coupon = false; persist();
+    S.orders.unshift(d.order);
+    S.trackId = d.order.id; S.view = "track";
+    toast("Order placed successfully!");
+  } catch (e) { toast(e.message); }
+  S.placing = false; render(); window.scrollTo(0,0);
+}
+
+/* =============== RENDER: LOGIN =============== */
+function loginHTML(){
+  const a = S.auth;
+  const phoneScreen = `
+    <h2>Log in or sign up</h2>
+    <div class="sub">Enter your mobile number. We will send a one-time code (OTP).</div>
+    <div class="phonebox"><div class="cc">+91</div>
+      <input id="ph" type="tel" inputmode="numeric" maxlength="10" placeholder="Mobile number" value="${esc(a.phone)}" autocomplete="tel-national">
+    </div>
+    ${a.err ? `<div class="err">${esc(a.err)}</div>` : `<div class="err"></div>`}
+    <button class="btn" data-act="sendOtp" ${a.busy?"disabled":""}>${a.busy ? "Sending OTP..." : "Continue"}</button>`;
+  const otpScreen = `
+    <h2>Enter the code</h2>
+    <div class="sub">We sent a 6-digit OTP to +91 ${esc(a.phone)}. <button class="link" style="display:inline;margin:0;width:auto;font-size:14px" data-act="changePhone">Change</button></div>
+    ${a.devOtp ? `<div class="devhint">Demo mode (no SMS configured). Your OTP is <b>${esc(a.devOtp)}</b></div>` : ""}
+    <div class="otp-row">${[0,1,2,3,4,5].map(i=>`<input inputmode="numeric" maxlength="1" data-otp="${i}" value="${esc((a.otp||"")[i]||"")}">`).join("")}</div>
+    ${a.nameRequired || !a.isExisting ? `<input id="nm" class="field" placeholder="Your name (required for new accounts)" value="${esc(a.name)}" maxlength="40">` : ""}
+    ${a.err ? `<div class="err">${esc(a.err)}</div>` : `<div class="err"></div>`}
+    <button class="btn" data-act="verifyOtp" ${a.busy?"disabled":""}>${a.busy ? "Verifying..." : "Verify & continue"}</button>
+    <button class="link" id="resendBtn" data-act="sendOtp" ${a.resendIn>0?"disabled":""}>Resend OTP</button>
+    <div class="link" id="resend" style="color:#fff;opacity:.6;font-weight:500;font-size:13px;min-height:18px">${a.resendIn>0?`Resend OTP in ${a.resendIn}s`:""}</div>`;
+  return `
+  <div class="login">
+    <div class="logo">Khaana<span>Dost</span></div>
+    <div class="tag">Hot food at your doorstep in minutes</div>
+    <div class="hero">🥘</div>
+    <div style="margin-top:auto">${a.step === "phone" ? phoneScreen : otpScreen}</div>
+    <div class="terms">By continuing you agree to our Terms of Service and Privacy Policy</div>
+  </div>`;
+}
+
+/* =============== RENDER: HOME =============== */
+function restRow(r){
+  return `<button class="rcard" data-act="openRest" data-id="${r.id}">
+    <div class="rthumb" style="background:${r.color}22">${r.emoji}<span class="flag">${esc(r.offer)}</span></div>
+    <div class="rinfo2">
+      <div class="rname">${esc(r.name)}</div>
+      <div class="rstars">★ ${r.rating}</div>
+      <div class="rmeta">${esc(r.cuisine)}<br>${r.time} mins • ${rupee(r.price)} for two</div>
+    </div></button>`;
+}
+function filteredRests(){
+  const q = S.q.trim().toLowerCase();
+  return S.restaurants.filter(r => {
+    if (S.cat !== "All" && r.cat !== S.cat) return false;
+    if (!q) return true;
+    return r.name.toLowerCase().includes(q) || r.cuisine.toLowerCase().includes(q) ||
+      r.items.some(m => m.name.toLowerCase().includes(q));
+  });
+}
+function listBody(){
+  if (S.loadingRest && !S.restaurants.length) return `<div class="skel"></div><div class="skel"></div><div class="skel"></div>`;
+  const items = filteredRests();
+  if (!items.length) return `<div class="empty"><div class="e">🤷</div><b>Nothing found</b><p>Try a different dish or cuisine</p></div>`;
+  return items.map(restRow).join("");
+}
+function homeHTML(){
+  const first = S.user && S.user.name ? S.user.name.split(" ")[0] : "";
+  return `
+  <div class="top">
+    <div class="toprow">
+      <div class="brand">Khaana<span>Dost</span></div>
+      <button class="pillbtn" data-act="go" data-id="profile">👤 ${esc(first || "Guest")}</button>
+    </div>
+    <div class="search">🔍<input id="search" placeholder="Search dishes, cuisines, restaurants" value="${esc(S.q)}" autocomplete="off"></div>
+  </div>
+  ${!S.online ? `<div class="offline">You are offline. Food ordering needs an internet connection.</div>` : ""}
+  <div class="wrap">
+    <div class="h">Explore by craving</div>
+    <div class="cats">${CATS.map(([n,e])=>`<button class="cat ${S.cat===n?"on":""}" data-act="cat" data-id="${esc(n)}"><span class="e">${e}</span>${esc(n)}</button>`).join("")}</div>
+    <div class="h">Offers for you <small>Apply at checkout</small></div>
+    <div class="offers">${OFFERS.map(o=>`<div class="offer" style="background:${o.bg}"><h4>${esc(o.t)}</h4><p>${esc(o.s)}</p><span class="code">${o.c}</span><span class="big">${o.e}</span></div>`).join("")}</div>
+    <div class="h">${S.q ? "Search results" : "Restaurants near you"} <small>${filteredRests().length} places</small></div>
+    <div id="list">${listBody()}</div>
+  </div>`;
+}
+
+/* =============== RENDER: RESTAURANT =============== */
+function restHTML(){
+  const r = rest(S.restId);
+  if (!r) { S.view = null; return homeHTML(); }
+  const items = r.items.filter(m => !S.veg || m.veg);
+  return `
+  <div class="subtop"><button class="iconbtn" data-act="back">←</button><b>${esc(r.name)}</b></div>
+  <div class="rhead">
+    <div class="banner" style="background:${r.color}22">${r.emoji}</div>
+    <h1>${esc(r.name)}</h1>
+    <div class="cu">${esc(r.cuisine)}</div>
+    <div class="statgrid">
+      <div class="stat"><b>★ ${r.rating}</b>Rating</div>
+      <div class="stat"><b>${r.time} min</b>Delivery</div>
+      <div class="stat"><b>${rupee(r.price)}</b>For two</div>
+    </div>
+    <div style="margin-top:12px;font-size:13px;color:#0b6e5c;font-weight:800">🎁 ${esc(r.offer)}</div>
+  </div>
+  <div class="toggle">Veg only <button class="sw ${S.veg?"on":""}" data-act="veg" aria-label="Veg only"></button></div>
+  <div class="menu">
+    ${items.map(m => {
+      const q = (S.cart && S.cart.rest === r.id && S.cart.items[m.id]) || 0;
+      return `<div class="mi">
+        <div><div><span class="dot ${m.veg?"veg":"nonveg"}"></span><b>${esc(m.name)}</b></div><div class="p">${rupee(m.price)}</div></div>
+        ${q
+          ? `<div class="step"><button data-act="dec" data-id="${m.id}" data-rest="${r.id}">−</button><span>${q}</span><button data-act="inc" data-id="${m.id}" data-rest="${r.id}">+</button></div>`
+          : `<button class="addb" data-act="add" data-id="${m.id}" data-rest="${r.id}">ADD</button>`}
+      </div>`;
+    }).join("")}
+  </div>
+  <div style="height:20px"></div>`;
+}
+
+/* =============== RENDER: CHECKOUT =============== */
+function checkoutHTML(){
+  const b = billing();
+  const r = rest(S.cart.rest);
+  const pays = [["UPI","📱 UPI (GPay / PhonePe / Paytm)"],["Card","💳 Credit / Debit card"],["COD","💵 Cash on delivery"]];
+  return `
+  <div class="subtop"><button class="iconbtn" data-act="back">←</button><b>Checkout</b></div>
+  <div class="sect">
+    <h3>🍽️ ${esc(r.name)}</h3>
+    ${cartLines().map(i=>`<div class="lrow"><span><span class="dot ${i.veg?"veg":"nonveg"}"></span>${esc(i.name)}</span>
+      <div class="step"><button data-act="dec" data-id="${i.id}" data-rest="${r.id}">−</button><span>${i.qty}</span><button data-act="inc" data-id="${i.id}" data-rest="${r.id}">+</button></div></div>`).join("")}
+  </div>
+  <div class="sect"><button class="coup" data-act="coupon"><span>${S.coupon ? "✅ DOST50 applied" : "🎟️ Apply DOST50 (₹50 off above ₹199)"}</span><span>${S.coupon ? "Remove" : "Apply"}</span></button></div>
+  <div class="sect">
+    <h3>Delivery address</h3>
+    <textarea class="field ta" id="addr" placeholder="Flat no., building, street, landmark" style="margin-top:0">${esc(S.addr)}</textarea>
+  </div>
+  <div class="sect">
+    <h3>Payment</h3>
+    ${pays.map(([id,l])=>`<button class="pm ${S.pay===id?"on":""}" data-act="pay" data-id="${id}"><span class="rb"></span>${l}</button>`).join("")}
+  </div>
+  <div class="sect">
+    <h3>Bill details</h3>
+    <div class="bill"><span>Item total</span><span>${rupee(b.s)}</span></div>
+    <div class="bill"><span>Delivery fee</span><span>${b.d ? rupee(b.d) : "FREE"}</span></div>
+    <div class="bill"><span>Taxes (5%)</span><span>${rupee(b.t)}</span></div>
+    ${b.disc ? `<div class="bill gr"><span>DOST50 discount</span><span>−${rupee(b.disc)}</span></div>` : ""}
+    <div class="bill tot"><span>To pay</span><span>${rupee(b.total)}</span></div>
+  </div>
+  <div style="height:120px"></div>
+  <div class="sticky-pay"><button class="pbtn" data-act="place" ${S.placing?"disabled":""}><span>${rupee(b.total)}</span><span>${S.placing ? "Placing order..." : "Place order →"}</span></button></div>`;
+}
+
+/* =============== RENDER: TRACK =============== */
+function trackHTML(){
+  const o = S.orders.find(x => x.id === S.trackId);
+  if (!o) return `<div class="subtop"><button class="iconbtn" data-act="back">←</button><b>Track order</b></div>` + emptyOrders();
+  const st = stepOf(o);
+  const done = st === 3;
+  const eta = done ? "Delivered" : `Arriving in ~${Math.max(3,(3-st)*10)} mins`;
+  return `
+  <div class="subtop"><button class="iconbtn" data-act="back">←</button><b>Track order</b></div>
+  <div class="hero2"><div class="big">${done?"🎉":st===2?"🛵":st===1?"👨‍🍳":"🧾"}</div><h2>${done?"Order delivered":STEP_LABELS[st][0]}</h2><p>${eta} • #${o.id}</p></div>
+  <div class="tl">
+    ${STEP_LABELS.map((s,i)=>{
+      const cls = i < st ? "done" : i === st ? (done?"done":"now") : "todo";
+      return `<div class="tlstep ${cls}"><div class="tlc">${i < st || done && i===3 ? "✓" : i === st ? "•" : "○"}</div><div><b>${s[0]}</b><small>${s[1]}</small></div></div>`;
+    }).join("")}
+  </div>
+  <div class="sect" style="margin-top:0">
+    <h3>${o.emoji} ${esc(o.restName)}</h3>
+    ${o.items.map(i=>`<div class="lrow"><span>${i.qty} × ${esc(i.name)}</span><span>${rupee(i.price*i.qty)}</span></div>`).join("")}
+    <div class="bill tot"><span>Total paid</span><span>${rupee(o.total)}</span></div>
+    <div class="bill" style="margin-top:6px">📍 ${esc(o.address)}</div>
+    <div class="bill">💳 ${o.pay === "COD" ? "Cash on delivery" : o.pay}</div>
+  </div>
+  <div style="padding:14px 16px"><button class="btn" style="margin-top:0;background:var(--ink)" data-act="go" data-id="home">Order more food</button></div>`;
+}
+
+/* =============== RENDER: ORDERS / PROFILE =============== */
+function emptyOrders(){
+  return `<div class="empty"><div class="e">🧾</div><b>No orders yet</b><p>Your delicious orders will show up here</p>
+    <button class="btn" data-act="go" data-id="home">Browse restaurants</button></div>`;
+}
+function ordersHTML(){
+  const head = `<div class="top"><div class="brand">My <span>Orders</span></div></div>`;
+  if (S.loadingOrders && !S.orders.length) return head + `<div class="wrap"><div class="skel"></div><div class="skel"></div></div>`;
+  if (!S.orders.length) return head + emptyOrders();
+  return head + `<div style="padding-top:14px">${S.orders.map(o=>{
+    const live = o.status < 3;
+    return `<button class="ord" data-act="track" data-id="${o.id}">
+      <div class="r"><b>${o.emoji} ${esc(o.restName)}</b><span class="badge ${live?"live":"done"}">${live?STEP_LABELS[o.status][0]:"Delivered"}</span></div>
+      <div class="muted" style="color:var(--muted);font-size:13px;margin-top:6px">${o.items.map(i=>i.qty+" × "+esc(i.name)).join(", ")}</div>
+      <div class="ordhr"></div>
+      <div class="r"><span style="color:var(--muted);font-size:13px">#${o.id} • ${o.pay}</span><b>${rupee(o.total)}</b></div>
+    </button>`;}).join("")}</div>`;
+}
+function profileHTML(){
+  const u = S.user || {};
+  const init = (u.name || u.phone || "?").trim()[0].toUpperCase();
+  return `
+  <div class="top"><div class="brand">My <span>Profile</span></div></div>
+  <div class="profile">
+    <div class="pcard"><div class="pav">${esc(init)}</div>
+      <div><b>${esc(u.name || "Guest")}</b><small>+91 ${esc(u.phone || "")}</small></div></div>
+    <div class="menulist">
+      <button data-act="editName"><span>✏️ Edit name</span><span>›</span></button>
+      <button data-act="go" data-id="orders"><span>🧾 My orders</span><span>›</span></button>
+      <button data-act="logoutNow" class="danger"><span>🚪 Log out</span><span></span></button>
+    </div>
+    <div style="text-align:center;color:var(--muted);font-size:12px;margin-top:22px">KhaanaDost prototype • v1.0</div>
+  </div>`;
+}
+
+/* =============== BOTTOM NAV + CART BAR =============== */
+function navHTML(){
+  const tab = S.view ? (S.view==="track" ? "orders" : "home") : S.tab;
+  const n = S.orders.filter(o=>o.status<3).length;
+  const b = (id, ic, label) => `<button class="${tab===id?"on":""}" data-act="go" data-id="${id}"><span class="ic">${ic}</span>${label}${id==="orders"&&n?`<span class="nbadge">${n}</span>`:""}</button>`;
+  return `<div class="nav">${b("home","🏠","Home")}${b("search","🔍","Search")}${b("orders","🧾","Orders")}${b("profile","👤","Profile")}</div>`;
+}
+function cartBarHTML(){
+  if (S.view || cartCount() === 0 || !S.token) return "";
+  const b = billing();
+  return `<button class="cartbar" data-act="checkout"><div style="text-align:left">${cartCount()} item${cartCount()>1?"s":""}<small>${rupee(b.s)} plus taxes</small></div><div>View cart →</div></button>`;
+}
+
+/* =============== RENDER =============== */
+function render(){
+  let html;
+  if (!S.token) {
+    $("app").innerHTML = loginHTML();
+    bindAuthInputs();
+    return;
+  }
+  if (S.view === "rest") html = restHTML();
+  else if (S.view === "checkout") html = checkoutHTML();
+  else if (S.view === "track") html = trackHTML();
+  else if (S.tab === "orders") html = ordersHTML();
+  else if (S.tab === "profile") html = profileHTML();
+  else if (S.tab === "search") { S.tab = "search"; html = homeHTML(); }
+  else html = homeHTML();
+
+  const hideNav = S.view === "checkout";
+  $("app").innerHTML = html + (hideNav ? "" : navHTML()) + (hideNav ? "" : cartBarHTML());
+  // restore focus-friendly state for the search box
+  if (S.tab === "search" && !S.view) { const s = $("search"); if (s) s.focus(); }
+}
+
+function bindAuthInputs(){
+  const ph = $("ph");
+  if (ph) {
+    ph.addEventListener("input", e => { S.auth.phone = e.target.value.replace(/\D/g,"").slice(0,10); e.target.value = S.auth.phone; });
+    ph.addEventListener("keydown", e => { if (e.key === "Enter") sendOtp(); });
+    ph.focus();
+  }
+  document.querySelectorAll("[data-otp]").forEach(inp => {
+    inp.addEventListener("input", e => {
+      const i = +inp.dataset.otp;
+      const v = e.target.value.replace(/\D/g,"");
+      const arr = (S.auth.otp || "").padEnd(6,"").split("");
+      arr[i] = v.slice(-1) || "";
+      S.auth.otp = arr.join("").replace(/\s/g,"");
+      e.target.value = arr[i] || "";
+      if (v && i < 5) { const n = document.querySelector(`[data-otp="${i+1}"]`); if (n) n.focus(); }
+      if (S.auth.otp.length === 6) verifyOtp();
+    });
+    inp.addEventListener("keydown", e => {
+      if (e.key === "Backspace" && !inp.value && inp.dataset.otp > 0) {
+        document.querySelector(`[data-otp="${+inp.dataset.otp-1}"]`)?.focus();
+      }
+    });
+  });
+  const nm = $("nm");
+  if (nm) nm.addEventListener("input", e => { S.auth.name = e.target.value; });
+}
+
+/* =============== EVENTS =============== */
+$("app").addEventListener("click", e => {
+  const el = e.target.closest("[data-act]");
+  if (!el) return;
+  const a = el.dataset.act, id = el.dataset.id;
+  switch (a) {
+    case "sendOtp":     if (!/^[6-9]\d{9}$/.test(S.auth.phone)) { S.auth.err = "Enter a valid 10-digit mobile number"; return render(); } return sendOtp();
+    case "verifyOtp":   if (S.auth.otp.length < 6) { S.auth.err = "Enter the 6-digit OTP"; return render(); } return verifyOtp();
+    case "changePhone": S.auth.step = "phone"; S.auth.err = ""; return render();
+    case "go":          return go(id);
+    case "openRest":    return openRest(id);
+    case "cat":         S.cat = id; return render();
+    case "veg":         S.veg = !S.veg; return render();
+    case "add":
+    case "inc":         return changeQty(id, el.dataset.rest, 1);
+    case "dec":         return changeQty(id, el.dataset.rest, -1);
+    case "checkout":    return openCheckout();
+    case "back":        return back();
+    case "coupon":      S.coupon = !S.coupon; return render();
+    case "pay":         S.pay = id; return render();
+    case "place":       return placeOrder();
+    case "track":       return track(id);
+    case "editName": {
+      const n = prompt("Your name", S.user?.name || "");
+      if (n && n.trim()) api("/api/me", { method:"PATCH", body:{ name:n.trim() } })
+        .then(d => { setSession(S.token, d.user); toast("Name updated"); render(); })
+        .catch(err => toast(err.message));
+      return;
+    }
+    case "logoutNow":   if (confirm("Log out of KhaanaDost?")) logout(); return;
+  }
+});
+$("app").addEventListener("input", e => {
+  if (e.target.id === "search") { S.q = e.target.value; const l = $("list"); if (l) l.innerHTML = listBody(); }
+  if (e.target.id === "addr") { S.addr = e.target.value; persist(); }
+});
+$("app").addEventListener("focusin", e => {
+  if (e.target.id === "search" && S.tab !== "search") { S.tab = "search"; }
+});
+window.addEventListener("online", () => { S.online = true; toast("Back online"); if (S.token) { loadRestaurants(); loadOrders(); } render(); });
+window.addEventListener("offline", () => { S.online = false; toast("You are offline"); render(); });
+
+/* Keep live order status fresh */
+setInterval(() => {
+  if (!S.token || !S.online) return;
+  if (S.view === "track" || S.tab === "orders") loadOrders();
+}, 4000);
+
+/* =============== BOOT =============== */
+(async function boot(){
+  render();
+  if (S.token) {
+    try {
+      const d = await api("/api/me");
+      setSession(S.token, d.user);
+    } catch (e) { /* api() already logged us out if the session is invalid */ }
+    if (S.token) { loadRestaurants(); loadOrders(); }
+  } else {
+    fetch(API + "/api/restaurants").then(r => r.json()).then(d => { S.restaurants = d.restaurants; }).catch(()=>{});
+  }
+  if ("serviceWorker" in navigator) {}
+})();
+</script>
+</body>
+</html>
